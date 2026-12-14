@@ -1,0 +1,285 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ADMIN LOGIN PAGE -->
+    <div id="loginPage">
+
+        <h2>Admin Login</h2>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+        >
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+
+    <!-- DASHBOARD PAGE -->
+    <div class="container" id="dashboardPage" style="display:none;">
+
+        <h1>Student Management System</h1>
+
+        <button onclick="logout()">Logout</button>
+
+
+        <!-- DASHBOARD -->
+        <h2>Dashboard</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Average Marks</h3>
+                <h2 id="averageMarks">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Highest Marks</h3>
+                <h2 id="highestMarks">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Lowest Marks</h3>
+                <h2 id="lowestMarks">0</h2>
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT PERFORMANCE CHART -->
+        <div class="chart-container">
+
+            <h2>Student Performance Chart</h2>
+
+            <canvas id="performanceChart"></canvas>
+
+        </div>
+
+
+        <!-- ADD STUDENT -->
+        <h2>Add Student Details</h2>
+
+        <input
+            type="number"
+            id="studentId"
+            placeholder="Student ID"
+        >
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Student Name"
+        >
+
+        <input
+            type="number"
+            id="age"
+            placeholder="Age"
+        >
+
+        <input
+            type="text"
+            id="course"
+            placeholder="Course"
+        >
+
+        <input
+            type="number"
+            id="marks"
+            placeholder="Marks"
+        >
+
+        <button id="submitBtn" onclick="handleSubmit()">
+            Add Student
+        </button>
+
+
+        <!-- STUDENT DETAILS -->
+        <h2>Student Details</h2>
+
+        <h3>
+            Total Students:
+            <span id="studentCount">0</span>
+        </h3>
+
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Student"
+            oninput="searchStudent()"
+        >
+
+
+        <!-- EXPORT AND PRINT -->
+        <button onclick="exportStudents()">
+            Export to Excel
+        </button>
+
+        <button onclick="printStudents()">
+            Print Student Details
+        </button>
+
+
+        <!-- SORT -->
+        <select id="sortOptions" onchange="sortStudents()">
+
+            <option value="">Sort Students</option>
+
+            <option value="id">
+                ID (Low to High)
+            </option>
+
+            <option value="name">
+                Name (A to Z)
+            </option>
+
+            <option value="high">
+                Marks (High to Low)
+            </option>
+
+            <option value="low">
+                Marks (Low to High)
+            </option>
+
+        </select>
+
+
+        <!-- STUDENT TABLE -->
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Marks</th>
+                    <th>Action</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentList"></tbody>
+
+        </table>
+
+
+        <!-- PAGINATION -->
+        <div id="pagination">
+
+            <button onclick="previousPage()">
+                Previous
+            </button>
+
+            <span id="pageNumber">1 / 1</span>
+
+            <button onclick="nextPage()">
+                Next
+            </button>
+
+        </div>
+
+
+        <!-- ATTENDANCE MANAGEMENT -->
+        <h2>Attendance Management</h2>
+
+        <div class="attendance-container">
+
+            <h3>Mark Student Attendance</h3>
+
+            <label>Select Student:</label>
+
+            <select id="attendanceStudent">
+
+                <option value="">Select Student</option>
+
+            </select>
+
+            <br><br>
+
+            <label>Attendance Date:</label>
+
+            <input
+                type="date"
+                id="attendanceDate"
+            >
+
+            <br><br>
+
+            <label>Attendance Status:</label>
+
+            <select id="attendanceStatus">
+
+                <option value="Present">Present</option>
+
+                <option value="Absent">Absent</option>
+
+            </select>
+
+            <br><br>
+
+            <button onclick="markAttendance()">
+                Mark Attendance
+            </button>
+
+
+            <!-- ATTENDANCE DETAILS -->
+            <h3>Attendance Details</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Attendance ID</th>
+                        <th>Student ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceList"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHART JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js?v=14"></script>
+
+</body>
+
+</html>

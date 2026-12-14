@@ -1,0 +1,304 @@
+ 
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    padding: 25px;
+    color: #1e293b;
+}
+
+/* MAIN HEADING */
+h1 {
+    text-align: center;
+    background: #1d4ed8;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+h2 {
+    color: #1e40af;
+    margin: 20px 0;
+}
+
+h3 {
+    margin: 12px 0;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 20px 0 30px;
+}
+
+/* DASHBOARD CARDS */
+.card {
+    background: #eff6ff;
+    padding: 22px;
+    text-align: center;
+    border-radius: 12px;
+    border-bottom: 4px solid #2563eb;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #475569;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.card h2 {
+    color: #2563eb;
+    font-size: 30px;
+    margin: 0;
+}
+
+/* INPUT FIELDS */
+input, select {
+    padding: 12px;
+    margin: 7px 5px 7px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37,99,235,0.2);
+}
+
+/* BUTTONS */
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e40af;
+    transform: scale(1.03);
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: center;
+}
+
+th {
+    background: #1d4ed8;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #eff6ff;
+}
+
+/* ACTION BUTTONS */
+td button {
+    padding: 8px 12px;
+}
+
+td button:hover {
+    opacity: 0.85;
+}
+
+/* SEARCH FIELD */
+#search {
+    width: 250px;
+}
+
+/* PAGINATION */
+#pagination {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+}
+
+#pageNumber {
+    font-weight: bold;
+    margin: 0 12px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    input, select {
+        width: 100%;
+    }
+
+    #search {
+        width: 100%;
+    }
+}
+
+/* BLUE AND RED BUTTON COLORS */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* EDIT BUTTON - BLUE */
+td button:first-child {
+    background-color: #2563eb;
+}
+
+/* DELETE BUTTON - RED */
+td button:last-child {
+    background-color: #dc2626;
+}
+
+/* BUTTON HOVER */
+td button:first-child:hover {
+    background-color: #1e40af;
+}
+
+td button:last-child:hover {
+    background-color: #991b1b;
+}
+.grade-Aplus {
+    background-color: #16a34a;
+    color: white;
+    font-weight: bold;
+}
+
+.grade-A {
+    background-color: #2563eb;
+    color: white;
+    font-weight: bold;
+}
+
+.grade-B {
+    background-color: #facc15;
+    color: black;
+    font-weight: bold;
+}
+
+.grade-C {
+    background-color: #f97316;
+    color: white;
+    font-weight: bold;
+}
+
+.grade-D {
+    background-color: #dc2626;
+    color: white;
+    font-weight: bold;
+}
+/* PRINT DESIGN */
+@media print {
+    button,
+    input,
+    select,
+    #pagination {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        box-shadow: none;
+    }
+}
+/* LOGIN PAGE DESIGN */
+
+#loginPage {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+#loginPage h2 {
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+#loginPage input {
+    width: 100%;
+    margin: 10px 0;
+}
+
+#loginPage button {
+    width: 100%;
+    margin-top: 15px;
+}
