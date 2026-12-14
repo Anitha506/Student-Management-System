@@ -1,5 +1,3 @@
-# Student-Management-System
-- Student Management System using Java, JDBC and MySQL 
 # Student Management System
 
 A web-based Student Management System developed using Java, JDBC, MySQL, HTML, CSS, and JavaScript.
